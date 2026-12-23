@@ -9,6 +9,7 @@ export type {
   BackoffStrategy,
   CircuitBreakerOptions,
   CircuitBreakerState,
+  ConcurrencyOptions,
   RetryContext,
   RetryOptions,
   ResilienceEvent,

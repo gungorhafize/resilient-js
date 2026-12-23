@@ -5,12 +5,14 @@ import type {
 } from "../types/index.js";
 
 import { CircuitBreaker } from "./CircuitBreaker.js";
+import { ConcurrencyLimiter } from "./ConcurrencyLimiter.js";
 import { TimeoutError } from "../errors/TimeoutError.js";
 import { executeWithRetry } from "./retry.js";
 import { validateOptions } from "./validateOptions.js";
 
 class ResilientClient implements ResilientClientInterface {
   private readonly circuitBreaker?: CircuitBreaker;
+  private readonly concurrencyLimiter?: ConcurrencyLimiter;
 
   constructor(private readonly options: ResilientOptions = {}) {
     validateOptions(options);
@@ -21,6 +23,12 @@ class ResilientClient implements ResilientClientInterface {
     this.emitEvent.bind(this)
   );
 }
+
+    if (options.concurrency) {
+      this.concurrencyLimiter = new ConcurrencyLimiter(
+        options.concurrency
+      );
+    }
   }
   private emitEvent(event: ResilienceEvent): void {
     this.options.onEvent?.(event);
@@ -36,13 +44,18 @@ class ResilientClient implements ResilientClientInterface {
         this.emitEvent.bind(this)
     );
 
-    if (this.circuitBreaker) {
-      return await this.circuitBreaker.execute(
-        executeOperation
-      );
+    const circuitBreaker = this.circuitBreaker;
+    const executeProtected = circuitBreaker
+      ? () => circuitBreaker.execute(executeOperation)
+      : executeOperation;
+
+    // The limiter is outermost: a full queue is not a failure of the
+    // operation, so it must not trigger retries or open the circuit.
+    if (this.concurrencyLimiter) {
+      return await this.concurrencyLimiter.run(executeProtected);
     }
 
-    return await executeOperation();
+    return await executeProtected();
   } catch (error) {
     if (this.options.fallback) {
   this.emitEvent({
