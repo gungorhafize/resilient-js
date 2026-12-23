@@ -1,5 +1,8 @@
 # resilient-js
 
+[![CI](https://github.com/gungorhafize/resilient-js/actions/workflows/ci.yml/badge.svg)](https://github.com/gungorhafize/resilient-js/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@resilient-js/core)](https://www.npmjs.com/package/@resilient-js/core)
+
 Timeouts, retries, a circuit breaker, concurrency limiting and fallbacks for async operations in
 TypeScript, behind one `execute` call. No runtime dependencies.
 
@@ -29,19 +32,8 @@ stops the work behind it.
 
 ## Installation
 
-The package is not on npm yet. Build it from source:
-
 ```bash
-git clone https://github.com/gungorhafize/resilient-js.git
-cd resilient-js
-npm install
-npm run build
-```
-
-Then add it to your project by path:
-
-```bash
-npm install /path/to/resilient-js
+npm install @resilient-js/core
 ```
 
 The package is ESM only.
@@ -142,4 +134,4 @@ npm run build
 
 ## License
 
-MIT
+[MIT](LICENSE)
