@@ -1,7 +1,13 @@
 {
   "name": "@resilient-js/core",
   "version": "0.1.0",
-  "description": "Production-grade resilience utilities for TypeScript applications.",
+  "description": "Timeouts, retries, circuit breaker, concurrency limiting and fallbacks for async operations in TypeScript.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gungorhafize/resilient-js.git"
+  },
+  "homepage": "https://github.com/gungorhafize/resilient-js#readme",
+  "bugs": "https://github.com/gungorhafize/resilient-js/issues",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -14,11 +20,15 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm test && npm run build"
   },
   "keywords": [
     "typescript",
@@ -26,12 +36,14 @@
     "retry",
     "timeout",
     "backoff",
-    "circuit-breaker"
+    "circuit-breaker",
+    "concurrency",
+    "fallback"
   ],
   "license": "MIT",
   "devDependencies": {
     "tsx": "^4.0.0",
-    "typescript": "^5.0.0",
-    "vitest": "^3.0.0"
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.2"
   }
 }
